@@ -15,6 +15,11 @@ const SUITCASE_LINE =
   "You sat on me to close me, then left me by the door for eight days with your damp swimsuit still sealed inside.";
 
 function emitLine(path: string, line: string): void {
+  // The gate only judges 1-160 characters on one line; fail loudly here
+  // rather than ship a line the judge never sees.
+  if (line.length < 1 || line.length > 160 || line.includes("\n")) {
+    throw new Error(`line must be 1-160 characters, got ${line.length}`);
+  }
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, line + "\n", "utf8");
 }
